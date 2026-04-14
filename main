@@ -1,83 +1,39 @@
 #include <iostream>
 #include <vector>
+#include "Student.h"
+
 using namespace std;
 
-class Student {
-public:
-    string name;
-    string surname;
+vector<Student> students;
+
+void addStudent() {
     int id;
+    string name;
+    cout << "Enter ID: ";
+    cin >> id;
+    cout << "Enter Name: ";
+    cin >> name;
 
-    Student(string n, string s, int i) {
-        name = n;
-        surname = s;
-        id = i;
+    students.push_back(Student(id, name));
+}
+
+void showStudents() {
+    for (Student s : students) {
+        cout << s.getId() << " - " << s.getName() << endl;
     }
-};
-
-void showMenu() {
-    cout << "\n1. Shto student\n";
-    cout << "2. Shfaq studentet\n";
-    cout << "3. Kerko student\n";
-    cout << "4. Fshij student\n";
-    cout << "5. Dil\n";
-    cout << "Zgjedhja: ";
 }
 
 int main() {
-    vector<Student> students;
     int choice;
 
     do {
-        showMenu();
+        cout << "\n1. Add Student\n2. Show Students\n0. Exit\nChoice: ";
         cin >> choice;
 
-        if (choice == 1) {
-            string n, s;
-            int id;
-            cout << "Emri: ";
-            cin >> n;
-            cout << "Mbiemri: ";
-            cin >> s;
-            cout << "ID: ";
-            cin >> id;
+        if (choice == 1) addStudent();
+        else if (choice == 2) showStudents();
 
-            students.push_back(Student(n, s, id));
-        }
-
-        else if (choice == 2) {
-            for (auto& st : students) {
-                cout << st.name << " " << st.surname << " - ID: " << st.id << endl;
-            }
-        }
-
-        else if (choice == 3) {
-            string searchName;
-            cout << "Shkruaj emrin: ";
-            cin >> searchName;
-
-            for (auto& st : students) {
-                if (st.name == searchName) {
-                    cout << "U gjet: " << st.name << " " << st.surname << endl;
-                }
-            }
-        }
-
-        else if (choice == 4) {
-            int id;
-            cout << "Shkruaj ID: ";
-            cin >> id;
-
-            for (int i = 0; i < students.size(); i++) {
-                if (students[i].id == id) {
-                    students.erase(students.begin() + i);
-                    cout << "Studenti u fshi!\n";
-                    break;
-                }
-            }
-        }
-
-    } while (choice != 5);
+    } while (choice != 0);
 
     return 0;
 }
